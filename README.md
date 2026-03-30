@@ -33,43 +33,47 @@ Each observation contains:
   "urgency": "integer (1 = low, 3 = high)",
   "history": ["list of previous actions"]
 }
-
+```
 ### 🎮 Action Space
 The agent can take one of the following actions:
-reply → Respond to the user directly
-escalate → Forward the issue to higher support
-close → Close the ticket
+	•	reply → Respond to the user directly
+	•	escalate → Forward the issue to higher support
+	•	close → Close the ticket
 ⭐ Reward Function
 The reward is designed to provide meaningful feedback:
-Action Result	Reward
-Correct action	1.0
+Action Result    	Reward
+-------------------------
+Correct action	  1.0
+-------------------------
 Partial handling	0.3
-Wrong action	0.0
-✔ Encourages correct decision-making
-✔ Penalizes wrong choices
-✔ Provides intermediate feedback
----
+-------------------------
+Wrong action	    0.0
+-------------------------
+•	Encourages correct decision-making
+•	Penalizes incorrect choices
+•	Provides intermediate feedback
+
 🧪 Tasks (Difficulty Levels)
 🟢 Easy Task
-Ticket: “I forgot my password and cannot login”
-Expected Action: reply
+	•	Ticket: “I forgot my password and cannot login”
+	•	Expected action: reply
 🟡 Medium Task
-Ticket: “My payment failed but money was deducted”
-Expected Action: escalate
+	•	Ticket: “My payment failed but money was deducted”
+	•	Expected action: escalate
 🔴 Hard Task
-Ticket: “Legal complaint regarding data breach and privacy violation”
-Expected Action: escalate
+	•	Ticket: “Legal complaint regarding data breach and privacy violation”
+	•	Expected action: escalate
 ---
 🧩 OpenEnv Compliance
 This environment fully follows OpenEnv specifications:
-reset() → Initializes the environment
-step(action) → Executes agent action
-state() → Returns internal state
-Typed Pydantic models:
-Observation
-Action
-Reward
-Includes openenv.yaml metadata file
+	•	reset() → Initializes the environment
+	•	step(action) → Executes an action
+	•	state() → Returns current state
+	•	Typed models:
+	•	Observation
+	•	Action
+	•	Reward
+	•	Includes openenv.yaml metadata
 ---
 🤖 Baseline Inference
 The inference.py script runs an LLM agent to interact with the environment.
@@ -95,19 +99,19 @@ docker run -p 8000:8000 support-ticket-env
 The environment is deployed using Hugging Face Spaces with Docker support.
 ---
 📈 Key Highlights
-Real-world problem simulation (customer support automation)
-Multiple task difficulty levels
-Reward shaping for better learning
-Fully OpenEnv compliant
-Works with LLM-based agents
-Reproducible evaluation setup
+	•	Real-world problem simulation (customer support automation)
+	•	Multi-level tasks (easy → hard)
+	•	Reward shaping (0–1 range)
+	•	Fully OpenEnv compliant
+	•	Works with LLM-based agents
+	•	Reproducible evaluation setup
 ---
 📌 Future Improvements
-Multi-step conversations
-Dynamic ticket generation
-More realistic workflows
-Advanced grading logic
-Multi-agent collaboration
+	•	Multi-turn conversations
+	•	Dynamic ticket generation
+	•	More realistic workflows
+	•	Advanced grading logic
+	•	Multi-agent collaboration
 ---
 🏁 Conclusion
 This project demonstrates how reinforcement learning environments can be applied to real-world business workflows like customer support, making it a valuable benchmark for evaluating intelligent AI agents.
